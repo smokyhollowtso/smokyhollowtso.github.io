@@ -4,25 +4,31 @@
   "catalog": "https://www.tsomania.net/index.php",
   "tsoUrl": "https://archive.org/download/TheSimsOnline_201802/TSO.zip",
   "client": {
-    "version": "v0.4.3-sh13",
+    "version": "v0.4.3-sh14",
     "windows": {
-      "url": "https://github.com/smokyhollowtso/smokyhollowtso.github.io/releases/download/v0.4.3-sh13/SmokyHollow-client-win-x64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollowtso.github.io/releases/download/v0.4.3-sh14/SmokyHollow-client-win-x64.zip",
       "exe": "SmokyHollow.exe"
     },
     "macArm64": {
-      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh13/SmokyHollow-client-osx-arm64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh14/SmokyHollow-client-osx-arm64.zip",
       "exe": "SmokyHollow.app/Contents/MacOS/SmokyHollow"
     },
     "macX64": {
-      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh13/SmokyHollow-client-osx-x64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh14/SmokyHollow-client-osx-x64.zip",
       "exe": "SmokyHollow.app/Contents/MacOS/SmokyHollow"
     },
     "linux": {
-      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh13/SmokyHollow-client-linux-x64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh14/SmokyHollow-client-linux-x64.zip",
       "exe": "SmokyHollow"
     }
   },
   "news": [
+    {
+      "date": "Dec 1, 2026",
+      "title": "Canning, carving and a barnwood bull",
+      "body": "New money objects in the catalog: the Smoky Hollow Canning Kitchen and the Pear Preserves Kitchen for putting up jars, the Smoky Easel (paint a wolf, a black bear, a buck or a bobcat), the Bear Carving Bench for chiseling a black bear out of a block of wood, and the Barnwood Mechanical Bull. Also new: the Barnwood Weight Machine, Timber Wolf and Whitetail Buck wall mounts, the Strawberry Patch Wainscot and Sage Painted Planks. The Social Bunny has moved out and Social Smoky, a black bear, has moved in. Everybody can skill a little on any lot now (up to 97%), owners and roommates skill faster on Welcome lots, and store lots can hold 800 items. Food, comfort, hygiene, bladder and energy fill past full on Services lots, and fun and social do on Entertainment lots. Press UPDATE in the launcher to get it.",
+      "tag": "gold"
+    },
     {
       "date": "Nov 26, 2026",
       "title": "Floors, wallpaper and the Living Library",
