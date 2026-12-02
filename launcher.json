@@ -4,25 +4,31 @@
   "catalog": "https://www.tsomania.net/index.php",
   "tsoUrl": "https://archive.org/download/TheSimsOnline_201802/TSO.zip",
   "client": {
-    "version": "v0.4.3-sh14",
+    "version": "v0.4.3-sh15",
     "windows": {
-      "url": "https://github.com/smokyhollowtso/smokyhollowtso.github.io/releases/download/v0.4.3-sh14/SmokyHollow-client-win-x64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollowtso.github.io/releases/download/v0.4.3-sh15/SmokyHollow-client-win-x64.zip",
       "exe": "SmokyHollow.exe"
     },
     "macArm64": {
-      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh14/SmokyHollow-client-osx-arm64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh15/SmokyHollow-client-osx-arm64.zip",
       "exe": "SmokyHollow.app/Contents/MacOS/SmokyHollow"
     },
     "macX64": {
-      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh14/SmokyHollow-client-osx-x64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh15/SmokyHollow-client-osx-x64.zip",
       "exe": "SmokyHollow.app/Contents/MacOS/SmokyHollow"
     },
     "linux": {
-      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh14/SmokyHollow-client-linux-x64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh15/SmokyHollow-client-linux-x64.zip",
       "exe": "SmokyHollow"
     }
   },
   "news": [
+    {
+      "date": "Dec 2, 2026",
+      "title": "Barnwood, walnut and two new pool tables",
+      "body": "New in the catalog: the Barnwood Dance Cage with black iron bars and lantern lights, the Walnut Parlor Grand piano in dark walnut and brass, and two pool tables, the Saddle Brown and the Bluegrass. From now on, if your game is out of date you'll get a message when you log in telling you to open the Smoky Hollow Launcher and press UPDATE, so nobody gets stuck on an old version. Press UPDATE in the launcher to get it.",
+      "tag": "gold"
+    },
     {
       "date": "Dec 1, 2026",
       "title": "Canning, carving and a barnwood bull",

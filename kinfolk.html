@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinfolk – Smoky Hollow</title>
+<meta name="description" content="Move a relative onto your Smoky Hollow lot to raise its item limit.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bark:#2B2019;--bark2:#3A2B21;--edge:#5A4130;--frame:#3A281C;--cream:#F4E9D2;--sand:#D9CBB0;--gold:#F2C46D;--gold-dk:#B9852E;--ink:#2B1D14;--pine:#2F4A35;--rust:#9A3B22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bark);color:var(--cream);font-family:'Source Sans 3',system-ui,sans-serif;line-height:1.5}
+a{color:var(--gold)} a:hover{color:#FFE2A6}
+h1,h2,h3,.slab{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.muted{color:var(--sand)}
+header{background:repeating-linear-gradient(180deg,#4A3324 0 9px,#3F2B1E 10px,#523A29 18px,#4A3324 26px);border-bottom:6px solid var(--bark);box-shadow:0 4px 0 #6B4A33}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;max-width:1000px;margin:0 auto}
+.brand{color:var(--cream);text-decoration:none;font-size:22px;letter-spacing:1px;text-shadow:0 2px 0 #1E1611}
+.bar a.back{color:var(--cream);font-weight:600;text-decoration:none}
+.sign{background:repeating-linear-gradient(90deg,#5A3E2B 0 30px,#4E3524 31px,#634531 60px);border:5px solid var(--frame);border-radius:10px;padding:18px 28px;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.45);margin:34px auto 10px;max-width:640px}
+.sign small{display:block;font-size:14px;font-weight:700;letter-spacing:3px;color:var(--gold)}
+.sign h1{font-size:clamp(32px,6vw,52px);letter-spacing:2px;text-shadow:0 3px 0 #2B1D14;margin:6px 0}
+.sign p{margin:0;color:var(--sand)}
+.card{background:var(--cream);color:var(--ink);border:6px solid var(--frame);border-radius:14px;padding:24px;margin:24px 0}
+.card h2{font-size:26px;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:15px;margin:10px 0 6px}
+input,select{width:100%;height:46px;padding:0 12px;border:2px solid #8C7457;border-radius:6px;font-size:16px;font-family:inherit;background:#FFFDF7;color:var(--ink)}
+button{min-height:50px;padding:0 22px;border-radius:8px;border:0;border-bottom:4px solid #1E3324;background:var(--pine);color:var(--cream);font-family:'Alfa Slab One',Georgia,serif;font-size:17px;letter-spacing:1px;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+button.gold{background:var(--gold);color:var(--ink);border-bottom-color:var(--gold-dk)}
+button.plain{background:transparent;color:var(--ink);border:2px solid #8C7457;font-family:inherit;font-weight:700;font-size:15px;min-height:40px}
+button:disabled{opacity:.5;cursor:default;filter:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.msg{margin-top:14px;font-weight:700}
+.msg.err{color:var(--rust)} .msg.ok{color:var(--pine)}
+.sims{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.sim{border:3px solid #C9B68F;border-radius:10px;padding:14px;cursor:pointer;background:#FFFDF7}
+.sim.sel{border-color:var(--pine);box-shadow:0 0 0 3px rgba(47,74,53,.25)}
+.sim.off{opacity:.55;cursor:default}
+.sim b{font-size:18px}
+.sim .meta{font-size:15px;color:#5C4A39}
+.meter{display:flex;gap:4px;margin-top:8px}.meter i{flex:1;height:10px;border-radius:3px;background:#DCCDAE}.meter i.on{background:var(--pine)}
+.kin{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.k{border:3px solid #C9B68F;border-radius:10px;padding:16px;background:#FFFDF7;display:flex;flex-direction:column;gap:8px}
+.k h3{font-size:22px}
+.k .bio{font-size:15px;color:#5C4A39;flex:1}
+.k .price{font-family:'Alfa Slab One',Georgia,serif;font-size:20px;color:var(--gold-dk)}
+.confirm{display:none;margin-top:16px;padding:16px;border-radius:10px;background:#F7E6C4;border:3px solid var(--gold-dk)}
+.confirm.show{display:block}
+footer{padding:30px 20px 50px;text-align:center;color:var(--sand);font-size:14px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand slab" href="index.html">SMOKY HOLLOW</a><a class="back" href="index.html">← Back to town</a></div></header>
+
+<main class="wrap">
+  <div class="sign">
+    <small>MOVE IN SOME</small>
+    <h1>KINFOLK</h1>
+    <p>Kin who move in count as roommates on your lot, so you can fit more on it. They don't play, cook or clean. They just live there.</p>
+  </div>
+
+  <!-- log in -->
+  <section class="card" id="login">
+    <h2>Sign in</h2>
+    <p class="muted" style="color:#5C4A39;margin:0">Use the same username and password you play with.</p>
+    <form id="loginform" autocomplete="on">
+      <label for="u">Username</label>
+      <input id="u" name="username" autocomplete="username" required>
+      <label for="p">Password</label>
+      <input id="p" name="password" type="password" autocomplete="current-password" required>
+      <div class="row"><button type="submit" class="gold">Sign in</button></div>
+      <div class="msg err" id="loginmsg" role="alert"></div>
+    </form>
+  </section>
+
+  <!-- dashboard -->
+  <section id="dash" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-top:0">
+        <h2 style="margin:0">1. Pick your Sim</h2>
+        <button class="plain" id="signout" type="button">Sign out</button>
+      </div>
+      <p style="margin:8px 0 14px;color:#5C4A39">Kin move onto the lot that Sim owns or rooms on, and the Sim pays for it.</p>
+      <div class="sims" id="sims"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Pick who moves in</h2>
+      <div class="kin" id="kin"></div>
+      <div class="confirm" id="confirm" role="dialog" aria-live="polite">
+        <div id="confirmtext"></div>
+        <div class="row">
+          <button class="gold" id="yes" type="button">Yes, move them in</button>
+          <button class="plain" id="no" type="button">Never mind</button>
+        </div>
+      </div>
+      <div class="msg" id="buymsg" role="status"></div>
+    </div>
+  </section>
+</main>
+
+<footer>Kin count toward your lot's 8-roommate limit. The extra room shows up the next time your lot opens.</footer>
+
+<script>
+(function(){
+  var BASE='https://play.smokyhollowtso.com/userapi';
+  var token=null, data=null, selSim=null, pending=null;
+  try{ token=sessionStorage.getItem('sh_token'); }catch(e){}
+
+  var $=function(id){return document.getElementById(id);};
+  function money(n){return '§'+Number(n).toLocaleString();}
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+
+  function api(path,opts){
+    opts=opts||{}; opts.headers=opts.headers||{};
+    if(token) opts.headers['Authorization']='Bearer '+token;
+    opts.cache='no-store';
+    return fetch(BASE+path,opts).then(function(r){
+      return r.json().catch(function(){return {};}).then(function(j){ if(r.status===401){signOut('Your sign-in ran out. Please sign in again.');throw new Error('auth');} return {ok:r.ok,j:j}; });
+    });
+  }
+
+  function signOut(msg){
+    token=null; try{sessionStorage.removeItem('sh_token');}catch(e){}
+    $('dash').classList.add('hidden'); $('login').classList.remove('hidden');
+    $('loginmsg').textContent=msg||'';
+  }
+
+  $('loginform').addEventListener('submit',function(ev){
+    ev.preventDefault(); $('loginmsg').textContent='';
+    var body=new URLSearchParams({username:$('u').value.trim().toLowerCase(),password:$('p').value,permission_level:'1'});
+    fetch(BASE+'/oauth/token',{method:'POST',body:body,cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j.access_token){ token=j.access_token; try{sessionStorage.setItem('sh_token',token);}catch(e){} $('p').value=''; load(); }
+      else if(j.error_description==='account_locked'){ $('loginmsg').textContent='Too many tries. Wait a few minutes and try again.'; }
+      else { $('loginmsg').textContent="That username and password didn't match."; }
+    }).catch(function(){ $('loginmsg').textContent="Can't reach the town right now. Is the server up?"; });
+  });
+  $('signout').addEventListener('click',function(){signOut('');});
+
+  function load(){
+    api('/sh/relatives').then(function(res){
+      if(!res.ok){ $('loginmsg').textContent=(res.j&&res.j.error)||'Something went wrong.'; return; }
+      data=res.j; $('login').classList.add('hidden'); $('dash').classList.remove('hidden');
+      if(selSim && !data.sims.some(function(s){return s.avatar_id===selSim;})) selSim=null;
+      if(!selSim){ var first=data.sims.filter(usable)[0]; selSim=first?first.avatar_id:null; }
+      render();
+    }).catch(function(e){ if(e.message!=='auth') $('loginmsg').textContent="Can't reach the town right now."; });
+  }
+
+  function usable(s){ return s.lot && !s.lot.community; }
+  function simById(id){ return data.sims.filter(function(s){return s.avatar_id===id;})[0]; }
+
+  function render(){
+    var html='';
+    if(!data.sims.length) html='<p>No Sims on this account yet.</p>';
+    data.sims.forEach(function(s){
+      var lot=s.lot, cls='sim'+(s.avatar_id===selSim?' sel':'')+(usable(s)?'':' off');
+      var meter='';
+      if(lot){ for(var i=0;i<lot.max_roommates;i++) meter+='<i class="'+(i<lot.roommates?'on':'')+'"></i>'; }
+      html+='<div class="'+cls+'" data-id="'+s.avatar_id+'" tabindex="0" role="button" aria-pressed="'+(s.avatar_id===selSim)+'">'+
+        '<b>'+esc(s.name)+'</b><div class="meta">'+money(s.budget)+'</div>'+
+        (lot ? '<div class="meta">'+esc(lot.name)+' · '+lot.roommates+' of '+lot.max_roommates+' roommates'+(lot.community?' · community lot':'')+'</div><div class="meter">'+meter+'</div>'
+             : '<div class="meta">No lot yet</div>')+
+        '</div>';
+    });
+    $('sims').innerHTML=html;
+    Array.prototype.forEach.call(document.querySelectorAll('.sim'),function(el){
+      var pick=function(){ var id=Number(el.getAttribute('data-id')); var s=simById(id); if(s&&usable(s)){selSim=id; hideConfirm(); render();} };
+      el.addEventListener('click',pick); el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();} });
+    });
+
+    var sim=selSim?simById(selSim):null, full=sim&&sim.lot&&sim.lot.roommates>=sim.lot.max_roommates;
+    var k='';
+    data.relatives.forEach(function(r,i){
+      var poor=sim&&sim.budget<r.price, dis=!sim||full||poor||!r.available;
+      var why=!r.available?'Not available right now':!sim?'Pick a Sim first':full?'That lot is full':poor?'Not enough money':'';
+      k+='<div class="k"><h3>'+esc(r.name)+'</h3><div class="bio">'+esc(r.bio||'')+'</div>'+
+         '<div class="price">'+money(r.price)+'</div>'+
+         '<button type="button" data-i="'+i+'"'+(dis?' disabled':'')+'>'+(why||'Move in')+'</button></div>';
+    });
+    $('kin').innerHTML=k;
+    Array.prototype.forEach.call(document.querySelectorAll('#kin button'),function(b){
+      b.addEventListener('click',function(){ askConfirm(data.relatives[Number(b.getAttribute('data-i'))]); });
+    });
+  }
+
+  function askConfirm(rel){
+    var sim=simById(selSim); if(!sim) return;
+    pending=rel; $('buymsg').textContent=''; $('buymsg').className='msg';
+    $('confirmtext').innerHTML='Move <b>'+esc(rel.name)+'</b> onto <b>'+esc(sim.lot.name)+'</b>? '+esc(sim.name)+' pays <b>'+money(rel.price)+'</b>.';
+    $('confirm').classList.add('show'); $('yes').focus();
+  }
+  function hideConfirm(){ pending=null; $('confirm').classList.remove('show'); }
+  $('no').addEventListener('click',hideConfirm);
+  $('yes').addEventListener('click',function(){
+    if(!pending||!selSim) return;
+    var rel=pending; $('yes').disabled=true;
+    api('/sh/relatives/buy',{method:'POST',body:new URLSearchParams({avatar_id:String(selSim),relative:rel.name})}).then(function(res){
+      $('yes').disabled=false; hideConfirm();
+      $('buymsg').className='msg '+(res.ok?'ok':'err');
+      $('buymsg').textContent=res.ok?res.j.message:((res.j&&res.j.error)||'Something went wrong.');
+      load();
+    }).catch(function(){ $('yes').disabled=false; });
+  });
+
+  if(token) load();
+})();
+</script>
+</body>
+</html>
