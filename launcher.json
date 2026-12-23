@@ -4,25 +4,31 @@
   "catalog": "https://www.tsomania.net/index.php",
   "tsoUrl": "https://archive.org/download/TheSimsOnline_201802/TSO.zip",
   "client": {
-    "version": "v0.4.3-sh15",
+    "version": "v0.4.3-sh16",
     "windows": {
-      "url": "https://github.com/smokyhollowtso/smokyhollowtso.github.io/releases/download/v0.4.3-sh15/SmokyHollow-client-win-x64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollowtso.github.io/releases/download/v0.4.3-sh16/SmokyHollow-client-win-x64.zip",
       "exe": "SmokyHollow.exe"
     },
     "macArm64": {
-      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh15/SmokyHollow-client-osx-arm64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh16/SmokyHollow-client-osx-arm64.zip",
       "exe": "SmokyHollow.app/Contents/MacOS/SmokyHollow"
     },
     "macX64": {
-      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh15/SmokyHollow-client-osx-x64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh16/SmokyHollow-client-osx-x64.zip",
       "exe": "SmokyHollow.app/Contents/MacOS/SmokyHollow"
     },
     "linux": {
-      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh15/SmokyHollow-client-linux-x64.zip",
+      "url": "https://github.com/smokyhollowtso/smokyhollow-game/releases/download/v0.4.3-sh16/SmokyHollow-client-linux-x64.zip",
       "exe": "SmokyHollow"
     }
   },
   "news": [
+    {
+      "date": "Dec 22, 2026",
+      "title": "Smoky's a black bear for good",
+      "body": "Social Smoky now always shows up as a black bear. Old Man Harlan's Swap Tales keeps your Social climbing past full on Entertainment lots, and the pan and pot sit right on the burners of both canning kitchens. Entertainment lots now fill Fun and Social all the way to white, and Services lots do the same for food, comfort, hygiene, bladder, energy and room. Press UPDATE in the launcher to get it.",
+      "tag": "gold"
+    },
     {
       "date": "Dec 2, 2026",
       "title": "Barnwood, walnut and two new pool tables",
